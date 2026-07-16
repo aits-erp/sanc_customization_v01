@@ -247,3 +247,24 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doctype_js = {
+    "Sales Invoice": "public/js/sales_invoice.js"}
+
+doc_events = {
+    "Sales Invoice": {
+        "validate": "credit_limit_app.utils.validate_credit_limit"
+    }
+}
+
+
+
+scheduler_events = {
+    "cron": {
+        "0 23 * * *": [
+            "credit_limit_app.flexi_time.tasks.auto_checkout"
+        ],
+        "0 1 * * 6": [
+            "credit_limit_app.flexi_time.tasks.calculate_weekly_flexi_balance"
+        ]
+    }
+}
